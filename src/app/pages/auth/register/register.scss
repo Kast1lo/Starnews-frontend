@@ -1,0 +1,68 @@
+.card{
+    display: grid;
+    justify-content: center;
+    padding: 35px;
+    border-radius: 15px;
+    border-color: var(--border-color-card);
+    border-width: 1px;
+    border-style: groove;
+    margin-left: 40rem;
+    margin-right: 40rem;
+    margin-top: 8rem;
+
+    @media (max-width: 1414px) {
+        margin-left: 32rem;
+        margin-right: 32rem;
+    }
+
+    @media (max-width: 768px) {
+        margin-left: 10rem;
+        margin-right: 10rem;
+        padding: 20px;
+    }
+
+    @media (max-width: 480px) {
+        margin-left: 1rem;
+        margin-right: 1rem;
+        margin-top: 5rem;
+        padding: 15px;
+    }
+}
+:host ::ng-deep .p-button {
+    width: 95%;
+    margin: 0.5rem;
+    margin-top: 30px;
+        @media (max-width: 768px) {
+        width: 100%; 
+        margin: 0.25rem;
+        margin-top: 20px;
+    }
+}
+:host ::ng-deep .p-floatlabel{
+    display: grid;
+    justify-content: center;
+    padding-top: 15px;
+        @media (max-width: 480px) {
+        padding-top: 10px;
+    }
+}
+.notreg{
+    margin: auto;
+    margin-top: 40px;
+    font-size: 16px;
+    color: var(--shadow-color-text);
+        @media (max-width: 480px) {
+        padding-top: 10px;
+    }
+}
+.logo{
+    margin: auto;
+    padding: 2rem;
+    font-size: 2.5rem;
+    font-family: "Bruno Ace SC", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+        @media (max-width: 480px) {
+        padding-top: 10px;
+    }
+}

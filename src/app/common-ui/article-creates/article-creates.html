@@ -1,0 +1,46 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="article-card">
+        <div class="article-card-Inputs">
+            <input pInputText type="text" placeholder="Заголовок" fluid formControlName="title" />
+            <input pInputText type="text" placeholder="Эксперт" fluid formControlName="expert" />
+            <textarea rows="5" cols="30" formControlName="content" placeholder="Содержание статьи" pTextarea fluid></textarea>
+            <div class="create-news">
+                <div class="uploads">
+                    <p-fileupload #fu mode="basic" chooseLabel="Choose" chooseIcon="pi pi-upload" name="demo[]" accept="image/*" maxFileSize="1000000" />
+                    <p-button label="Upload" (onClick)="fu.upload()" severity="secondary" />
+                </div>
+            <p-button
+            [disabled]="form.invalid || loading()"
+            [loading]="loading()"
+            type="submit" label="Опубликовать"></p-button>
+            </div>
+        </div>
+    </div>
+</form>
+    <div class="main-page">
+      <h1>Лента новостей</h1>
+      @if (loading()) {
+      } @else if (articles().length === 0) {
+        <p>Нет постов</p>
+      } @else {
+        <div class="grid">
+          @for (article of articles(); track article.id) {
+            <p-card class="col-12 md:col-6 lg:col-4">
+              <ng-template pTemplate="header">
+                <img ngIf="article.image" [src]="article.image" alt="{{article.title}}" />
+              </ng-template>
+              <ng-template pTemplate="title">
+                {{ article.title }}
+              </ng-template>
+              <ng-template pTemplate="subtitle">
+                {{ article.author.username }}
+              </ng-template>
+              <p>{{ article.content}}</p>
+              <ng-template pTemplate="footer">
+                <p-button label="Читать" (click)="goToArticle(article.id)"></p-button>
+              </ng-template>
+            </p-card>
+          }
+        </div>
+      }
+    </div>

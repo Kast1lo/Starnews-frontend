@@ -1,0 +1,26 @@
+.article-card{
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    margin-top: 20px;
+    margin-left: 10rem;
+    margin-right: 10rem;
+    border-radius: 10px;
+    border-color: var(--border-color-card);
+    border-width: 1px;
+    border-style: groove;
+}
+.article-card-Inputs{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+.uploads{
+    display: flex;
+    gap: 100px;
+}
+.create-news{
+    display: flex;
+    justify-content: space-between;
+}
