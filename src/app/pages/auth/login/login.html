@@ -1,0 +1,28 @@
+<form [formGroup]="formAuth" (ngSubmit)="onSubmit()" class="login-form">
+    <div class="card">
+        <h1 class="logo">Starnews</h1>
+        <div class="">
+            <p-floatlabel variant="in">
+                <p-iconfield>
+                        <p-inputicon>
+                            <i class="pi pi-at"></i>
+                        </p-inputicon>
+                    <input id="email"  pInputText formControlName="email"/>
+                    <label for="email">Введите e-mail</label>
+                </p-iconfield>
+            </p-floatlabel>
+            <p-floatlabel variant="in">
+                <p-iconfield>
+                    <p-inputicon>
+                        <i class="pi pi-lock"></i>
+                    </p-inputicon>
+                    <p-password formControlName="password" [toggleMask]="true" />
+                    <label for="password">Пароль</label>
+                </p-iconfield>
+            </p-floatlabel>
+        </div>
+        <p-button type="submit" label="Войти" />
+        <label class="notreg">Ещё не зарегистрированы</label>
+        <p-button class="go-login" routerLink="/register" label="Зарегистрироваться" link />
+    </div>
+</form>

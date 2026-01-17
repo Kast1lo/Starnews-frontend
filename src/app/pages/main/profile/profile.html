@@ -1,0 +1,21 @@
+<app-app-bar></app-app-bar>
+<div class="profile-page">
+    @if (auth.loading()) {
+    <p-progressSpinner></p-progressSpinner>
+    } @else if (auth.currentUser(); as user) {
+        <div class="profile-info">
+            <div class="info">
+                <p-avatar image="kastilo-avatar.jpg"
+                class="mr-2" size="large" shape="circle" />
+                <p class="username">{{ user.username }}</p>
+            </div>
+        <div>
+            <p-button (click)="auth.logout()" routerLink="/profile" icon="pi pi-sign-out" [rounded]="true" size="large"/>
+        </div>
+        @if (user.name) {
+            <p><strong>Отображаемое имя:</strong> {{ user.name }}</p>
+        }
+        </div>
+    }
+    <app-article-creates></app-article-creates>
+</div>

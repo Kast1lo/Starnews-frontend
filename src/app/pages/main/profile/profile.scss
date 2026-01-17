@@ -1,0 +1,19 @@
+.profile-info{
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    margin-top: 10px;
+    margin-left: 20rem;
+    margin-right: 20rem;
+    border-radius: 10px;
+    border-color: var(--border-color-card);
+    border-width: 1px;
+    border-style: groove;
+}
+.username{
+    font-size: 14px;
+    padding-left: 10px;
+}
+.info{
+    display: flex;
+}

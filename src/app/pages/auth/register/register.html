@@ -1,0 +1,37 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+    <div class="card">
+        <h1 class="logo">Starnews</h1>
+        <div class="">
+            <p-floatlabel variant="in">
+                <p-iconfield>
+                    <p-inputicon>
+                        <i class="pi pi-user"></i>
+                    </p-inputicon>
+                    <input id="username" pInputText formControlName="username" />
+                    <label for="username">Придумайте ваш user-name</label>
+                </p-iconfield>
+            </p-floatlabel>
+            <p-floatlabel variant="in">
+                <p-iconfield>
+                    <p-inputicon>
+                        <i class="pi pi-at"></i>
+                    </p-inputicon>
+                    <input id="email" pInputText formControlName="email"/>
+                    <label for="email">Введите ваш e-mail</label>
+                </p-iconfield>
+            </p-floatlabel>
+            <p-floatlabel variant="in">
+                <p-iconfield>
+                    <p-inputicon>
+                        <i class="pi pi-lock"></i>
+                    </p-inputicon>
+                    <p-password [toggleMask]="true" formControlName="password"/>
+                    <label for="password">Придумайте пароль</label>
+                </p-iconfield>
+            </p-floatlabel>
+        </div>
+        <p-button type="submit" label="Регистрация" />
+        <label class="notreg">Уже есть аккаунт</label>
+        <p-button routerLink="/login" label="Авторизация" link />
+    </div>
+</form>

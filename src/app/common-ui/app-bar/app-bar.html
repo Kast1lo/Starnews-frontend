@@ -1,0 +1,16 @@
+<div class="card-nav-bar">
+    <div class="button-home">
+        <p-button routerLink="/main-page" icon="pi pi-home" [rounded]="true" size="large" />
+    </div>
+    <div class="logo">
+        <h1 class="logotype">Starnews</h1>
+    </div>
+    <div class="auth-buttons ">
+        <p-button routerLink="/profile" icon="pi pi-plus"  [rounded]="true" size="large" [outlined]="true"/>
+        @if(auth.currentUser(); as user){
+            <p-avatar image="kastilo-avatar.jpg" routerLink="/profile" class="mr-2" size="large" shape="circle" link/>            
+        } @else {
+            <p-button routerLink="/profile" icon="pi pi-user" [rounded]="true" size="large"/>
+        }
+    </div>
+</div>
